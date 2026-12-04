@@ -49,7 +49,7 @@ export function PhotoGallery({ language }: { language: Language }) {
   }, [lightbox]);
 
   return (
-    <section id="gallery" className="px-6 pb-16">
+    <section id="gallery" className="px-6 pb-6">
       <div className="pearl-garland" aria-hidden />
       <h2 className={`text-center text-xl leading-relaxed text-[#2f281f] sm:text-2xl ${language === "en" ? "font-display" : script}`}>
         {text.galleryTitle}

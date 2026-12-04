@@ -28,6 +28,13 @@ function Unfold({ children }: { children: ReactNode }) {
   );
 }
 
+function accompanyingCount(value: string) {
+  return value
+    .split(/,|၊|&|နှင့်|\n/)
+    .map((name) => name.trim())
+    .filter((name) => name.length > 0).length;
+}
+
 function useCountdown(target: string) {
   const [parts, setParts] = useState<[number, number, number, number] | null>(null);
 
@@ -168,6 +175,8 @@ export function InvitationScroll({ language }: { language: Language }) {
   const parts = useCountdown(WEDDING_AT);
   const reduce = useReducedMotion();
   const [sent, setSent] = useState(false);
+  const [company, setCompany] = useState("");
+  const guestTotal = 1 + accompanyingCount(company);
 
   function onReply(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -222,36 +231,6 @@ export function InvitationScroll({ language }: { language: Language }) {
               {text.placeLine}
             </span>
           </p>
-          <div id="countdown" className="relative mt-6 w-full bg-transparent" aria-label="Countdown">
-            <CountdownFlourish />
-            <dl className="mx-auto mt-5 flex items-start justify-center">
-              {(parts ?? [0, 0, 0, 0]).map((value, index) => (
-                <div key={UNIT_GLOSS[index]} className="flex items-start">
-                  {index > 0 ? (
-                    <span className="px-1 pt-2 text-xs leading-none text-[#C5A059] sm:px-3 sm:pt-3" aria-hidden>
-                      ✦
-                    </span>
-                  ) : null}
-                  <div className="flex flex-col items-center">
-                    <dd className={`countdown-figure font-serif text-3xl text-[#8C6823] tabular-nums sm:text-4xl ${reduce ? "" : "countdown-breathe"}`}>
-                      {parts ? String(value).padStart(2, "0") : "—"}
-                    </dd>
-                    <dt className="m-0 mt-2 text-[#C5A059]">
-                      <span className={`block text-xs leading-relaxed whitespace-nowrap ${language === "en" ? "font-cinzel tracking-[0.16em] uppercase" : script}`}>
-                        {text.units[index]}
-                      </span>
-                      {language === "my" ? (
-                        <span className="mt-1 block font-cinzel text-xs leading-relaxed tracking-[0.16em]">({UNIT_GLOSS[index]})</span>
-                      ) : null}
-                    </dt>
-                  </div>
-                </div>
-              ))}
-            </dl>
-            <div className="mt-5">
-              <CountdownFlourish flip />
-            </div>
-          </div>
           <button
             type="button"
             className={`pointer-events-auto mt-6 inline-flex items-center gap-2 text-xs leading-relaxed text-[#6E5019] ${language === "en" ? "font-cinzel tracking-[0.22em] uppercase" : script}`}
@@ -350,6 +329,37 @@ export function InvitationScroll({ language }: { language: Language }) {
 
       <PhotoGallery language={language} />
 
+      <section id="countdown" className="relative w-full bg-[#FAF6F0] px-3 pt-2 pb-16 text-center" aria-label="Countdown">
+        <CountdownFlourish />
+        <dl className="mx-auto mt-5 flex items-start justify-center">
+          {(parts ?? [0, 0, 0, 0]).map((value, index) => (
+            <div key={UNIT_GLOSS[index]} className="flex items-start">
+              {index > 0 ? (
+                <span className="px-1 pt-2 text-xs leading-none text-[#C5A059] sm:px-3 sm:pt-3" aria-hidden>
+                  ✦
+                </span>
+              ) : null}
+              <div className="flex flex-col items-center">
+                <dd className={`countdown-figure font-serif text-3xl text-[#8C6823] tabular-nums sm:text-4xl ${reduce ? "" : "countdown-breathe"}`}>
+                  {parts ? String(value).padStart(2, "0") : "—"}
+                </dd>
+                <dt className="m-0 mt-2 text-[#C5A059]">
+                  <span className={`block text-xs leading-relaxed whitespace-nowrap ${language === "en" ? "font-cinzel tracking-[0.16em] uppercase" : script}`}>
+                    {text.units[index]}
+                  </span>
+                  {language === "my" ? (
+                    <span className="mt-1 block font-cinzel text-xs leading-relaxed tracking-[0.16em]">({UNIT_GLOSS[index]})</span>
+                  ) : null}
+                </dt>
+              </div>
+            </div>
+          ))}
+        </dl>
+        <div className="mt-5">
+          <CountdownFlourish flip />
+        </div>
+      </section>
+
       <section id="rsvp" className="px-6 pb-20">
         <Unfold>
         <h2 className={`text-center text-xl leading-relaxed text-[#2f281f] sm:text-2xl ${script}`}>{text.rsvpTitle}</h2>
@@ -394,15 +404,17 @@ export function InvitationScroll({ language }: { language: Language }) {
             </fieldset>
             <label className="block">
               <span className={`field-label ${script}`}>{text.accompanying}</span>
-              <input className="field" name="accompanying" placeholder={text.accompanyingHint} />
+              <textarea
+                className="field min-h-16 resize-y"
+                name="accompanying"
+                placeholder={text.accompanyingHint}
+                value={company}
+                onChange={(event) => setCompany(event.target.value)}
+              />
             </label>
             <label className="block">
               <span className={`field-label ${script}`}>{text.guestCount}</span>
-              <select className="field" name="guests" defaultValue="1">
-                {["1", "2", "3", "4", "5"].map((count) => (
-                  <option key={count}>{count}</option>
-                ))}
-              </select>
+              <input className="field tabular-nums" name="guests" readOnly value={guestTotal} aria-live="polite" />
             </label>
             <label className="block">
               <span className={`field-label ${script}`}>{text.diet}</span>
@@ -423,7 +435,7 @@ export function InvitationScroll({ language }: { language: Language }) {
           </form>
         )}
         <p className="mt-14 text-center font-cinzel text-xs tracking-[0.14em] text-[#c5a059]">
-          Crafted with love by YUIKA-Floral • Tokyo
+          Designed by Yuika-jp-digital invitation
         </p>
         </Unfold>
       </section>
