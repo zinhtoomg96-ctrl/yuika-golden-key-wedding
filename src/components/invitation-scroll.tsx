@@ -176,7 +176,7 @@ export function InvitationScroll({ language }: { language: Language }) {
 
   return (
     <article className="mx-auto w-full max-w-[540px] text-[#3e342b]">
-      <section className="relative flex min-h-svh flex-col justify-end overflow-hidden" aria-label="KO and CHIT">
+      <section className="relative flex min-h-svh flex-col justify-end overflow-hidden pt-20" aria-label="KO and CHIT">
         <video
           src="/chandelier-video.mp4"
           autoPlay
@@ -198,10 +198,10 @@ export function InvitationScroll({ language }: { language: Language }) {
         <ChandelierDust />
         <div className="relative z-20 flex flex-col items-center px-6 pb-10 text-center">
           <MonogramCrest />
-          <p className={`text-[0.68rem] tracking-[0.42em] text-[#6E5019] uppercase ${language === "en" ? "font-cinzel" : script}`}>
+          <p className={`text-xs leading-relaxed tracking-[0.28em] text-[#6E5019] uppercase ${language === "en" ? "font-cinzel" : script}`}>
             {text.kicker}
           </p>
-          <h1 className={`mt-2 text-balance text-2xl leading-tight tracking-[0.18em] text-[#3D2E1E] sm:text-3xl ${script}`}>
+          <h1 className={`mt-2 text-balance text-2xl leading-relaxed tracking-[0.18em] text-[#3D2E1E] sm:text-3xl ${script}`}>
             {text.couple}
           </h1>
           <div className="portrait-locket mt-6">
@@ -215,16 +215,46 @@ export function InvitationScroll({ language }: { language: Language }) {
             />
             <span className="foil-face" aria-hidden />
           </div>
-          <p className={`mt-5 text-sm text-[#3D2E1E] ${script}`}>
+          <p className={`mt-5 text-[15px] leading-loose text-[#3D2E1E] ${script}`}>
             {text.dateLine}
             <span className="mx-2 text-[#6E5019]">•</span>
             <span className={`text-xs tracking-[0.22em] text-[#6E5019] uppercase ${language === "en" ? "font-cinzel" : script}`}>
               {text.placeLine}
             </span>
           </p>
+          <div id="countdown" className="relative mt-6 w-full bg-transparent" aria-label="Countdown">
+            <CountdownFlourish />
+            <dl className="mx-auto mt-5 flex items-start justify-center">
+              {(parts ?? [0, 0, 0, 0]).map((value, index) => (
+                <div key={UNIT_GLOSS[index]} className="flex items-start">
+                  {index > 0 ? (
+                    <span className="px-1 pt-2 text-xs leading-none text-[#C5A059] sm:px-3 sm:pt-3" aria-hidden>
+                      ✦
+                    </span>
+                  ) : null}
+                  <div className="flex flex-col items-center">
+                    <dd className={`countdown-figure font-serif text-3xl text-[#8C6823] tabular-nums sm:text-4xl ${reduce ? "" : "countdown-breathe"}`}>
+                      {parts ? String(value).padStart(2, "0") : "—"}
+                    </dd>
+                    <dt className="m-0 mt-2 text-[#C5A059]">
+                      <span className={`block text-xs leading-relaxed whitespace-nowrap ${language === "en" ? "font-cinzel tracking-[0.16em] uppercase" : script}`}>
+                        {text.units[index]}
+                      </span>
+                      {language === "my" ? (
+                        <span className="mt-1 block font-cinzel text-xs leading-relaxed tracking-[0.16em]">({UNIT_GLOSS[index]})</span>
+                      ) : null}
+                    </dt>
+                  </div>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-5">
+              <CountdownFlourish flip />
+            </div>
+          </div>
           <button
             type="button"
-            className={`pointer-events-auto mt-5 inline-flex items-center gap-2 text-[0.68rem] text-[#6E5019] ${language === "en" ? "font-cinzel tracking-[0.22em] uppercase" : script}`}
+            className={`pointer-events-auto mt-6 inline-flex items-center gap-2 text-xs leading-relaxed text-[#6E5019] ${language === "en" ? "font-cinzel tracking-[0.22em] uppercase" : script}`}
             onClick={() => document.getElementById("invitation")?.scrollIntoView({ behavior: "smooth" })}
           >
             {text.scroll}
@@ -233,45 +263,14 @@ export function InvitationScroll({ language }: { language: Language }) {
         </div>
       </section>
 
-      <section id="countdown" className="w-full bg-[#FAF6F0] px-3 py-10 text-center sm:px-5" aria-label="Countdown">
-        <CountdownFlourish />
-        <dl className="mx-auto mt-5 flex items-start justify-center">
-          {(parts ?? [0, 0, 0, 0]).map((value, index) => (
-            <div key={UNIT_GLOSS[index]} className="flex items-start">
-              {index > 0 ? (
-                <span className="px-1 pt-2 text-[0.7rem] leading-none text-[#C5A059] sm:px-3 sm:pt-3" aria-hidden>
-                  ✦
-                </span>
-              ) : null}
-              <div className="flex min-w-0 flex-col items-center">
-                <dd className={`countdown-figure font-serif text-3xl text-[#8C6823] tabular-nums sm:text-4xl ${reduce ? "" : "countdown-breathe"}`}>
-                  {parts ? String(value).padStart(2, "0") : "—"}
-                </dd>
-                <dt className="m-0 mt-2 text-[#C5A059]">
-                  <span className={`block text-[0.68rem] leading-none whitespace-nowrap ${language === "en" ? "font-cinzel tracking-[0.16em] uppercase" : script}`}>
-                    {text.units[index]}
-                  </span>
-                  {language === "my" ? (
-                    <span className="mt-1 block font-cinzel text-[0.48rem] leading-none tracking-[0.18em]">({UNIT_GLOSS[index]})</span>
-                  ) : null}
-                </dt>
-              </div>
-            </div>
-          ))}
-        </dl>
-        <div className="mt-5">
-          <CountdownFlourish flip />
-        </div>
-      </section>
-
       <section id="invitation" className="px-5 py-16">
         <Unfold>
           <LaceFrame reduce={reduce}>
-            <h2 className={`text-center text-4xl text-[#2f281f] ${script}`}>{text.formalTitle}</h2>
+            <h2 className={`text-center text-xl leading-relaxed text-[#2f281f] sm:text-2xl ${script}`}>{text.formalTitle}</h2>
             <LetterLines
               text={text.formal}
               reduce={reduce}
-              className={`mt-6 text-center text-[1.02rem] leading-8 text-[#3e342b] ${script}`}
+              className={`mt-6 text-center text-[15px] leading-loose text-[#3e342b] ${script}`}
             />
           </LaceFrame>
         </Unfold>
@@ -279,11 +278,8 @@ export function InvitationScroll({ language }: { language: Language }) {
 
       <section id="venue" className="px-6 pb-16">
         <Unfold>
-        <p className={`text-center text-[0.68rem] tracking-[0.34em] text-[#a88848] uppercase ${language === "en" ? "font-cinzel" : script}`}>
-          {text.venueEyebrow}
-        </p>
-        <h2 className={`mt-2 text-center text-4xl text-[#2f281f] ${script}`}>{text.venueTitle}</h2>
-        <p className={`mx-auto mt-4 max-w-xs text-center text-sm leading-6 text-[#6d5c4a] ${script}`}>{text.schedule}</p>
+        <h2 className={`text-center text-xl leading-relaxed text-[#2f281f] sm:text-2xl ${script}`}>{text.venueTitle}</h2>
+        <p className={`mx-auto mt-4 max-w-xs text-center text-[15px] leading-loose text-[#6d5c4a] ${script}`}>{text.schedule}</p>
         <div className="venue-medallion relative mx-auto mt-8 w-[78%]">
           <motion.div
             className="relative aspect-[3/4] overflow-hidden rounded-[999px] border-2 border-[#C5A059]/60 bg-[#f4ead8] shadow-inner"
@@ -324,26 +320,26 @@ export function InvitationScroll({ language }: { language: Language }) {
               viewport={{ once: false, amount: 0.6 }}
               transition={{ duration: reduce ? 0 : 0.55, delay: reduce ? 0 : index * 0.12, ease: unfoldEase }}
             >
-              <p className={`text-[0.62rem] text-[#a88848] ${language === "en" ? "font-cinzel tracking-[0.16em] uppercase" : script}`}>
+              <p className={`text-xs leading-relaxed text-[#a88848] ${language === "en" ? "font-cinzel tracking-[0.16em] uppercase" : script}`}>
                 {beat.time}
               </p>
-              <p className={`text-lg text-[#2f281f] ${script}`}>{beat.title}</p>
-              <p className={`text-sm text-[#6d5c4a] ${script}`}>{beat.detail}</p>
+              <p className={`text-[15px] leading-loose text-[#2f281f] ${script}`}>{beat.title}</p>
+              <p className={`text-[15px] leading-loose text-[#6d5c4a] ${script}`}>{beat.detail}</p>
             </motion.li>
           ))}
         </ol>
         <div className="mt-8 text-center">
-          <p className={`text-[0.68rem] text-[#a88848] ${language === "en" ? "font-cinzel tracking-[0.16em] uppercase" : script}`}>
+          <p className={`text-xs leading-relaxed text-[#a88848] ${language === "en" ? "font-cinzel tracking-[0.16em] uppercase" : script}`}>
             {text.addressLabel}
           </p>
-          <p className={`mt-2 whitespace-pre-line text-sm leading-6 ${script}`}>{text.address}</p>
+          <p className={`mt-2 whitespace-pre-line text-[15px] leading-loose ${script}`}>{text.address}</p>
           <motion.a
             href={MAPS_URL}
             target="_blank"
             rel="noreferrer"
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.96 }}
-            className={`gold-shimmer mt-4 inline-flex items-center gap-2 rounded-full border border-[#C5A059]/70 bg-[#fffaf2] px-4 py-2 text-sm text-[#8c6a2f] ${script}`}
+            className={`gold-shimmer mt-4 inline-flex items-center gap-2 rounded-full border border-[#C5A059]/70 bg-[#fffaf2] px-4 py-2 text-[15px] leading-loose text-[#8c6a2f] ${script}`}
           >
             <MapPin className="h-4 w-4" aria-hidden />
             {text.maps}
@@ -356,19 +352,16 @@ export function InvitationScroll({ language }: { language: Language }) {
 
       <section id="rsvp" className="px-6 pb-20">
         <Unfold>
-        <p className={`text-center text-[0.68rem] tracking-[0.34em] text-[#a88848] uppercase ${language === "en" ? "font-cinzel" : script}`}>
-          {text.rsvpEyebrow}
-        </p>
-        <h2 className={`mt-2 text-center text-4xl text-[#2f281f] ${script}`}>{text.rsvpTitle}</h2>
+        <h2 className={`text-center text-xl leading-relaxed text-[#2f281f] sm:text-2xl ${script}`}>{text.rsvpTitle}</h2>
         {sent ? (
           <div className="letter mt-8 text-center">
             <GoldConfetti />
-            <p className={`text-2xl text-[#2f281f] ${script}`}>{text.thanks}</p>
-            <p className={`mt-3 text-sm text-[#6d5c4a] ${script}`}>{text.thanksLead}</p>
+            <p className={`text-xl leading-relaxed text-[#2f281f] sm:text-2xl ${script}`}>{text.thanks}</p>
+            <p className={`mt-3 text-[15px] leading-loose text-[#6d5c4a] ${script}`}>{text.thanksLead}</p>
           </div>
         ) : (
           <form className="letter mt-8 space-y-3" onSubmit={onReply}>
-            <p className={`pb-2 text-center text-sm leading-6 text-[#6d5c4a] ${script}`}>{text.rsvpLead}</p>
+            <p className={`pb-2 text-center text-[15px] leading-loose text-[#6d5c4a] ${script}`}>{text.rsvpLead}</p>
             <label className="block">
               <span className={`field-label ${script}`}>{text.fullName}</span>
               <input className="field" name="name" required autoComplete="name" />
@@ -399,6 +392,10 @@ export function InvitationScroll({ language }: { language: Language }) {
                 {text.decline}
               </label>
             </fieldset>
+            <label className="block">
+              <span className={`field-label ${script}`}>{text.accompanying}</span>
+              <input className="field" name="accompanying" placeholder={text.accompanyingHint} />
+            </label>
             <label className="block">
               <span className={`field-label ${script}`}>{text.guestCount}</span>
               <select className="field" name="guests" defaultValue="1">

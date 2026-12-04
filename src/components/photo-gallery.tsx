@@ -51,10 +51,7 @@ export function PhotoGallery({ language }: { language: Language }) {
   return (
     <section id="gallery" className="px-6 pb-16">
       <div className="pearl-garland" aria-hidden />
-      <p className={`text-center text-[0.68rem] tracking-[0.34em] text-[#a88848] uppercase ${script}`}>
-        {text.galleryEyebrow}
-      </p>
-      <h2 className={`mt-2 text-center text-4xl text-[#2f281f] ${language === "en" ? "font-display" : script}`}>
+      <h2 className={`text-center text-xl leading-relaxed text-[#2f281f] sm:text-2xl ${language === "en" ? "font-display" : script}`}>
         {text.galleryTitle}
       </h2>
       <div

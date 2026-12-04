@@ -258,7 +258,7 @@ export function KeyholeGate({
                 </div>
               </motion.div>
               <motion.p
-                className={`absolute top-[calc(100%+14.2rem)] left-1/2 w-max -translate-x-1/2 text-sm text-[#3D2E1E] ${script}`}
+                className={`absolute top-[calc(100%+14.2rem)] left-1/2 w-max -translate-x-1/2 text-[15px] leading-loose text-[#3D2E1E] ${script}`}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 1.28, duration: 0.62, ease: emergeEase }}
