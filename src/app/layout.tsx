@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="my"
       className={`${garamond.variable} ${cinzel.variable} ${padauk.variable} ${mincho.variable} h-full antialiased`}
     >
       <body className="min-h-full">{children}</body>

@@ -212,13 +212,9 @@ export function InvitationScroll({ language }: { language: Language }) {
       <section id="countdown" className="w-full bg-[#FAF6F0] px-5 py-10 text-center" aria-label="Countdown">
         <dl className="mx-auto grid w-full grid-cols-4">
           {(parts ?? [0, 0, 0, 0]).map((value, index) => (
-            <motion.div
+            <div
               key={text.units[index]}
               className={`flex min-w-0 flex-col items-center ${index > 0 ? "border-l border-[#C5A059]/35" : ""}`}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.7 }}
-              transition={{ duration: reduce ? 0 : 0.6, delay: reduce ? 0 : 0.08 + index * 0.08, ease: unfoldEase }}
             >
               <dd className="countdown-figure font-display text-[1.65rem] text-[#9E7B32] tabular-nums">
                 {parts ? String(value).padStart(2, "0") : "—"}
@@ -226,7 +222,7 @@ export function InvitationScroll({ language }: { language: Language }) {
               <dt className={`m-0 mt-2 max-w-full text-[0.58rem] leading-none whitespace-nowrap text-[#C5A059] ${language === "en" ? "font-cinzel tracking-[0.18em] uppercase" : script}`}>
                 {text.units[index]}
               </dt>
-            </motion.div>
+            </div>
           ))}
         </dl>
       </section>

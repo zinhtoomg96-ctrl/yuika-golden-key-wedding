@@ -12,7 +12,7 @@ type Phase = "locked" | "turning" | "open";
 
 export function Experience() {
   const [phase, setPhase] = useState<Phase>("locked");
-  const [language, setLanguage] = useState<Language>("en");
+  const [language, setLanguage] = useState<Language>("my");
   const [muted, setMuted] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const mutedRef = useRef(false);
