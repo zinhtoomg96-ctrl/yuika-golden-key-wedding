@@ -232,12 +232,12 @@ export function KeyholeGate({
               </motion.p>
               <motion.h1
                 ref={nameRef}
-                className={`mt-2 text-balance text-2xl leading-tight tracking-[0.18em] text-[#3D2E1E] sm:text-3xl ${script}`}
+                className="hero-name mt-2 text-balance font-serif text-2xl leading-relaxed tracking-[0.22em] sm:text-3xl"
                 initial={{ opacity: 0, y: 12, scale: 0.96 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ duration: 0.72, delay: 0.08, ease: emergeEase }}
               >
-                {text.couple}
+                KO & CHIT
               </motion.h1>
               <motion.div
                 className="absolute top-[calc(100%+1.5rem)] left-1/2 -translate-x-1/2"

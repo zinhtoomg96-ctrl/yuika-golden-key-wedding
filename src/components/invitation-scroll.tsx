@@ -177,6 +177,8 @@ export function InvitationScroll({ language }: { language: Language }) {
   const [sent, setSent] = useState(false);
   const [company, setCompany] = useState("");
   const guestTotal = 1 + accompanyingCount(company);
+  const labelClass = `field-label text-xs font-medium leading-relaxed text-[#7A6236] ${script}`;
+  const inputClass = "field text-xs leading-relaxed sm:text-sm placeholder:text-xs placeholder:text-[#8C7B6B]/70";
 
   function onReply(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -210,8 +212,8 @@ export function InvitationScroll({ language }: { language: Language }) {
           <p className={`text-xs leading-relaxed tracking-[0.28em] text-[#6E5019] uppercase ${language === "en" ? "font-cinzel" : script}`}>
             {text.kicker}
           </p>
-          <h1 className={`mt-2 text-balance text-2xl leading-relaxed tracking-[0.18em] text-[#3D2E1E] sm:text-3xl ${script}`}>
-            {text.couple}
+          <h1 className="hero-name mt-2 text-balance font-serif text-2xl leading-relaxed tracking-[0.22em] sm:text-3xl">
+            KO & CHIT
           </h1>
           <div className="portrait-locket mt-6">
             <Image
@@ -362,6 +364,9 @@ export function InvitationScroll({ language }: { language: Language }) {
 
       <section id="rsvp" className="px-6 pb-20">
         <Unfold>
+        <p className={`mb-3 text-center text-xs leading-relaxed text-[#C5A059] sm:text-sm ${script}`}>
+          {text.rsvpDeadline}
+        </p>
         <h2 className={`text-center text-xl leading-relaxed text-[#2f281f] sm:text-2xl ${script}`}>{text.rsvpTitle}</h2>
         {sent ? (
           <div className="letter mt-8 text-center">
@@ -373,12 +378,12 @@ export function InvitationScroll({ language }: { language: Language }) {
           <form className="letter mt-8 space-y-3" onSubmit={onReply}>
             <p className={`pb-2 text-center text-[15px] leading-loose text-[#6d5c4a] ${script}`}>{text.rsvpLead}</p>
             <label className="block">
-              <span className={`field-label ${script}`}>{text.fullName}</span>
-              <input className="field" name="name" required autoComplete="name" />
+              <span className={labelClass}>{text.fullName}</span>
+              <input className={inputClass} name="name" required autoComplete="name" />
             </label>
             <label className="block">
-              <span className={`field-label ${script}`}>{text.phone}</span>
-              <input className="field" name="phone" required placeholder={text.phoneHint} autoComplete="tel" />
+              <span className={labelClass}>{text.phone}</span>
+              <input className={inputClass} name="phone" required placeholder={text.phoneHint} autoComplete="tel" />
             </label>
             <fieldset className="grid grid-cols-2 gap-2">
               <legend className="sr-only">Side</legend>
@@ -403,9 +408,9 @@ export function InvitationScroll({ language }: { language: Language }) {
               </label>
             </fieldset>
             <label className="block">
-              <span className={`field-label ${script}`}>{text.accompanying}</span>
+              <span className={labelClass}>{text.accompanying}</span>
               <textarea
-                className="field min-h-16 resize-y"
+                className={`${inputClass} min-h-16 resize-y`}
                 name="accompanying"
                 placeholder={text.accompanyingHint}
                 value={company}
@@ -413,16 +418,16 @@ export function InvitationScroll({ language }: { language: Language }) {
               />
             </label>
             <label className="block">
-              <span className={`field-label ${script}`}>{text.guestCount}</span>
-              <input className="field tabular-nums" name="guests" readOnly value={guestTotal} aria-live="polite" />
+              <span className={labelClass}>{text.guestCount}</span>
+              <input className={`${inputClass} tabular-nums`} name="guests" readOnly value={guestTotal} aria-live="polite" />
             </label>
             <label className="block">
-              <span className={`field-label ${script}`}>{text.diet}</span>
-              <input className="field" name="diet" placeholder={text.dietHint} />
+              <span className={labelClass}>{text.diet}</span>
+              <input className={inputClass} name="diet" placeholder={text.dietHint} />
             </label>
             <label className="block">
-              <span className={`field-label ${script}`}>{text.wishes}</span>
-              <textarea className="field min-h-28 resize-y" name="wishes" />
+              <span className={labelClass}>{text.wishes}</span>
+              <textarea className={`${inputClass} min-h-28 resize-y`} name="wishes" />
             </label>
             <motion.button
               type="submit"

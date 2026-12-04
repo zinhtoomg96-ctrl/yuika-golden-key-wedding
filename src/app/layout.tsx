@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cinzel, Cormorant_Garamond, Noto_Serif_JP, Padauk } from "next/font/google";
+import { Cinzel, Cormorant_Garamond, Noto_Sans_Myanmar, Noto_Serif_JP, Padauk } from "next/font/google";
 import "./globals.css";
 
 const garamond = Cormorant_Garamond({
@@ -19,6 +19,13 @@ const padauk = Padauk({
   variable: "--font-padauk-family",
 });
 
+const notoMyanmar = Noto_Sans_Myanmar({
+  subsets: ["myanmar"],
+  weight: ["400", "500", "700"],
+  variable: "--font-noto-myanmar-family",
+  display: "swap",
+});
+
 const mincho = Noto_Serif_JP({
   weight: ["400", "600"],
   variable: "--font-mincho-family",
@@ -35,7 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="my"
-      className={`${garamond.variable} ${cinzel.variable} ${padauk.variable} ${mincho.variable} h-full antialiased`}
+      className={`${garamond.variable} ${cinzel.variable} ${notoMyanmar.variable} ${padauk.variable} ${mincho.variable} h-full antialiased`}
     >
       <body className="min-h-full">{children}</body>
     </html>
