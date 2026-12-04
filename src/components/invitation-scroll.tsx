@@ -107,6 +107,38 @@ function LaceFrame({ children, reduce }: { children: ReactNode; reduce: boolean 
   );
 }
 
+const UNIT_GLOSS = ["DAYS", "HOURS", "MIN", "SEC"] as const;
+
+function CountdownFlourish({ flip = false }: { flip?: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 340 40"
+      className={`mx-auto h-8 w-full max-w-[300px] text-[#C5A059] ${flip ? "-scale-y-100" : ""}`}
+      fill="none"
+      aria-hidden
+    >
+      <g stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M16 20h92" strokeWidth="0.6" />
+        <path d="M232 20h92" strokeWidth="0.6" />
+        <path d="M108 20c10-1 16-7 22-7" strokeWidth="0.6" />
+        <path d="M232 20c-10-1-16-7-22-7" strokeWidth="0.6" />
+        <path d="M58 20c0-7 8-11 14-7 3 2 4 6 1 8-4 3-10 1-12-2" strokeWidth="0.7" />
+        <path d="M282 20c0-7-8-11-14-7-3 2-4 6-1 8 4 3 10 1 12-2" strokeWidth="0.7" />
+        <path d="M86 20c4-9 14-12 18-5" strokeWidth="0.7" />
+        <path d="M254 20c-4-9-14-12-18-5" strokeWidth="0.7" />
+        <path d="M96 20c2 7 10 10 16 4" strokeWidth="0.7" />
+        <path d="M244 20c-2 7-10 10-16 4" strokeWidth="0.7" />
+        <path d="M170 30c0-7-5-11-9-16 5 2 8 7 9 13 1-6 4-11 9-13-4 5-9 9-9 16z" strokeWidth="0.75" />
+        <path d="M161 18c-7 1-11 6-9 10" strokeWidth="0.65" />
+        <path d="M179 18c7 1 11 6 9 10" strokeWidth="0.65" />
+      </g>
+      <circle cx="170" cy="17" r="1.35" fill="currentColor" />
+      <path d="M138 20l2.2-2.2 2.2 2.2-2.2 2.2z" fill="currentColor" />
+      <path d="M197.6 20l2.2-2.2 2.2 2.2-2.2 2.2z" fill="currentColor" />
+    </svg>
+  );
+}
+
 function LetterLines({ text, className, reduce }: { text: string; className: string; reduce: boolean | null }) {
   return (
     <div className={className}>
@@ -209,22 +241,35 @@ export function InvitationScroll({ language }: { language: Language }) {
         </div>
       </section>
 
-      <section id="countdown" className="w-full bg-[#FAF6F0] px-5 py-10 text-center" aria-label="Countdown">
-        <dl className="mx-auto grid w-full grid-cols-4">
+      <section id="countdown" className="w-full bg-[#FAF6F0] px-3 py-10 text-center sm:px-5" aria-label="Countdown">
+        <CountdownFlourish />
+        <dl className="mx-auto mt-5 flex items-start justify-center">
           {(parts ?? [0, 0, 0, 0]).map((value, index) => (
-            <div
-              key={text.units[index]}
-              className={`flex min-w-0 flex-col items-center ${index > 0 ? "border-l border-[#C5A059]/35" : ""}`}
-            >
-              <dd className="countdown-figure font-display text-[1.65rem] text-[#9E7B32] tabular-nums">
-                {parts ? String(value).padStart(2, "0") : "—"}
-              </dd>
-              <dt className={`m-0 mt-2 max-w-full text-[0.58rem] leading-none whitespace-nowrap text-[#C5A059] ${language === "en" ? "font-cinzel tracking-[0.18em] uppercase" : script}`}>
-                {text.units[index]}
-              </dt>
+            <div key={UNIT_GLOSS[index]} className="flex items-start">
+              {index > 0 ? (
+                <span className="px-1 pt-2 text-[0.7rem] leading-none text-[#C5A059] sm:px-3 sm:pt-3" aria-hidden>
+                  ✦
+                </span>
+              ) : null}
+              <div className="flex min-w-0 flex-col items-center">
+                <dd className={`countdown-figure font-serif text-3xl text-[#8C6823] tabular-nums sm:text-4xl ${reduce ? "" : "countdown-breathe"}`}>
+                  {parts ? String(value).padStart(2, "0") : "—"}
+                </dd>
+                <dt className="m-0 mt-2 text-[#C5A059]">
+                  <span className={`block text-[0.68rem] leading-none whitespace-nowrap ${language === "en" ? "font-cinzel tracking-[0.16em] uppercase" : script}`}>
+                    {text.units[index]}
+                  </span>
+                  {language === "my" ? (
+                    <span className="mt-1 block font-cinzel text-[0.48rem] leading-none tracking-[0.18em]">({UNIT_GLOSS[index]})</span>
+                  ) : null}
+                </dt>
+              </div>
             </div>
           ))}
         </dl>
+        <div className="mt-5">
+          <CountdownFlourish flip />
+        </div>
       </section>
 
       <section id="invitation" className="px-5 py-16">
