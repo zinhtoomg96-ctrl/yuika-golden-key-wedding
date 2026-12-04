@@ -26,9 +26,9 @@ const mincho = Noto_Serif_JP({
 });
 
 export const metadata: Metadata = {
-  title: "KO KO & CHIT CHIT • Royal Golden Key | YUIKA-Floral",
+  title: "KO & CHIT • Royal Golden Key | YUIKA-Floral",
   description:
-    "A royal golden key wedding invitation for KO KO & CHIT CHIT, March 21, 2027 in Tokyo. Crafted by YUIKA-Floral.",
+    "A royal golden key wedding invitation for KO & CHIT, March 21, 2027 in Tokyo. Crafted by YUIKA-Floral.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

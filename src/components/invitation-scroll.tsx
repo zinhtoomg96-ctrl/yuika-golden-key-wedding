@@ -6,7 +6,7 @@ import Image from "next/image";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { ChandelierDust, GoldConfetti } from "@/components/gold-dust";
 import { PhotoGallery } from "@/components/photo-gallery";
-import { PALETTE, WEDDING_AT, MAPS_URL, copy, type Language } from "@/lib/copy";
+import { WEDDING_AT, MAPS_URL, copy, type Language } from "@/lib/copy";
 import { MonogramCrest } from "@/components/stationery-frame";
 import { HERO_PORTRAIT } from "@/lib/photos";
 
@@ -167,15 +167,7 @@ export function InvitationScroll({ language }: { language: Language }) {
   const script = face(language);
   const parts = useCountdown(WEDDING_AT);
   const reduce = useReducedMotion();
-  const [shade, setShade] = useState<(typeof PALETTE)[number]["id"]>("gold");
-  const [bloom, setBloom] = useState(0);
   const [sent, setSent] = useState(false);
-  const chosen = PALETTE.find((color) => color.id === shade) ?? PALETTE[1];
-
-  function chooseShade(id: (typeof PALETTE)[number]["id"]) {
-    setShade(id);
-    setBloom((count) => count + 1);
-  }
 
   function onReply(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -184,7 +176,7 @@ export function InvitationScroll({ language }: { language: Language }) {
 
   return (
     <article className="mx-auto w-full max-w-[540px] text-[#3e342b]">
-      <section className="relative flex min-h-svh flex-col justify-end overflow-hidden" aria-label="KO KO and CHIT CHIT">
+      <section className="relative flex min-h-svh flex-col justify-end overflow-hidden" aria-label="KO and CHIT">
         <video
           src="/chandelier-video.mp4"
           autoPlay
@@ -209,7 +201,7 @@ export function InvitationScroll({ language }: { language: Language }) {
           <p className={`text-[0.68rem] tracking-[0.42em] text-[#6E5019] uppercase ${language === "en" ? "font-cinzel" : script}`}>
             {text.kicker}
           </p>
-          <h1 className={`mt-2 text-balance text-4xl leading-tight text-[#3D2E1E] sm:text-5xl ${script}`}>
+          <h1 className={`mt-2 text-balance text-2xl leading-tight tracking-[0.18em] text-[#3D2E1E] sm:text-3xl ${script}`}>
             {text.couple}
           </h1>
           <div className="portrait-locket mt-6">
@@ -275,10 +267,7 @@ export function InvitationScroll({ language }: { language: Language }) {
       <section id="invitation" className="px-5 py-16">
         <Unfold>
           <LaceFrame reduce={reduce}>
-            <p className={`text-center text-[0.68rem] tracking-[0.34em] text-[#a88848] uppercase ${language === "en" ? "font-cinzel" : script}`}>
-              {text.formalEyebrow}
-            </p>
-            <h2 className={`mt-2 text-center text-4xl text-[#2f281f] ${script}`}>{text.formalTitle}</h2>
+            <h2 className={`text-center text-4xl text-[#2f281f] ${script}`}>{text.formalTitle}</h2>
             <LetterLines
               text={text.formal}
               reduce={reduce}
@@ -364,74 +353,6 @@ export function InvitationScroll({ language }: { language: Language }) {
       </section>
 
       <PhotoGallery language={language} />
-
-      <section id="dress" className="px-6 pb-16">
-        <Unfold>
-        <p className={`text-center text-[0.68rem] tracking-[0.34em] text-[#a88848] uppercase ${language === "en" ? "font-cinzel" : script}`}>
-          {text.dressEyebrow}
-        </p>
-        <h2 className={`mt-2 text-center text-4xl text-[#2f281f] ${script}`}>{text.dressTitle}</h2>
-        <p className={`mx-auto mt-4 max-w-xs text-center text-sm leading-6 text-[#6d5c4a] ${script}`}>{text.dressLead}</p>
-        <div className="mt-6 flex items-center justify-center gap-4" role="group" aria-label={text.dressTitle}>
-          {PALETTE.map((color) => (
-            <motion.button
-              key={color.id}
-              type="button"
-              aria-pressed={shade === color.id}
-              aria-label={color[language]}
-              onHoverStart={() => chooseShade(color.id)}
-              onClick={() => chooseShade(color.id)}
-              whileHover={{ scale: 1.12 }}
-              whileTap={{ scale: 0.92 }}
-              className="palette-swatch"
-              style={{ background: color.hex }}
-            >
-              {shade === color.id && (
-                <motion.span
-                  key={bloom}
-                  className="pointer-events-none absolute -inset-2 rounded-full border-2 border-[#f6e3a8]"
-                  initial={{ scale: 0.82, opacity: 0.95 }}
-                  animate={{ scale: 1.55, opacity: 0 }}
-                  transition={{ duration: 0.7, ease: "easeOut" }}
-                />
-              )}
-            </motion.button>
-          ))}
-        </div>
-        <p className={`mt-3 text-center text-sm text-[#8c6a2f] ${script}`}>
-          {text.dressChosen}:{" "}
-          <motion.span
-            key={chosen.id}
-            className="inline-block px-1"
-            initial={{ opacity: 0, y: 8, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.35, ease: unfoldEase }}
-            style={{ color: "#3e342b", boxShadow: `inset 0 -0.4em 0 ${chosen.hex}` }}
-          >
-            {chosen[language]}
-          </motion.span>
-        </p>
-        <motion.div
-          key={bloom}
-          className="mt-4"
-          initial={false}
-          animate={
-            bloom === 0
-              ? { scale: 1 }
-              : { scale: [1, 1.045, 1], filter: ["brightness(1)", "brightness(1.12)", "brightness(1)"] }
-          }
-          transition={{ duration: 0.85, ease: unfoldEase }}
-        >
-          <Image
-            src="/dresscode-watercolor.png"
-            alt="Watercolor guests in champagne, gold, slate blue, and sage"
-            width={960}
-            height={1200}
-            className="h-auto w-full mix-blend-multiply"
-          />
-        </motion.div>
-        </Unfold>
-      </section>
 
       <section id="rsvp" className="px-6 pb-20">
         <Unfold>

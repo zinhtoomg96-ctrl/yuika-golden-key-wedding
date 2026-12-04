@@ -93,6 +93,7 @@ export function KeyholeGate({
     const video = videoRef.current;
     if (video) {
       video.muted = true;
+      video.playbackRate = 1.65;
       video.currentTime = 0;
       void video.play().catch(() => {});
     }
@@ -231,7 +232,7 @@ export function KeyholeGate({
               </motion.p>
               <motion.h1
                 ref={nameRef}
-                className={`mt-2 text-balance text-4xl leading-tight text-[#3D2E1E] sm:text-5xl ${script}`}
+                className={`mt-2 text-balance text-2xl leading-tight tracking-[0.18em] text-[#3D2E1E] sm:text-3xl ${script}`}
                 initial={{ opacity: 0, y: 12, scale: 0.96 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ duration: 0.72, delay: 0.08, ease: emergeEase }}

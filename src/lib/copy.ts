@@ -12,12 +12,12 @@ export const ADDRESS_EN = "Minami-Aoyama 4-9-26, Minato-ku, Tokyo 107-0062";
 export const FORMAL_MY = `ရန်ကုန်တိုင်းဒေသကြီး၊ ဒလမြို့နယ်နေ
 ဦး--- နှင့် ဒေါ် ---
 တို့၏သား
-မောင်ကိုကို
+ကိုကို
 နှင့်
 ရန်ကုန်တိုင်းဒေသကြီး၊ သန်လျင်မြို့နယ်နေ
 ဦး--- နှင့် ဒေါ် ---
 တို့၏သမီး
-မချစ်ချစ်
+ချစ်ချစ်
 တို့၏
 မင်္ဂလာပွဲသို့ ကြွရောက်
 ချီးမြှင့်ပေးပါရန်
@@ -37,15 +37,15 @@ export const FORMAL_JA = `謹啓
 ぜひご出席をいただきたく　ご案内申し上げます
 
 謹白
-KO KO
-CHIT CHIT`;
+KO
+CHIT`;
 
 export const FORMAL_EN = `Together with their families,
 U --- & Daw --- (Dala Township, Yangon)
 and
 U --- & Daw --- (Thanlyin Township, Yangon)
 cordially request the honor of your presence at the wedding celebration of
-KO KO & CHIT CHIT`;
+KO & CHIT`;
 
 export const PALETTE = [
   { id: "champagne", hex: "#E5D1B8", en: "Champagne", my: "ရှန်ပိန်", ja: "シャンパン" },
@@ -59,12 +59,11 @@ export type Language = "en" | "my" | "ja";
 export const copy = {
   en: {
     kicker: "The Wedding of",
-    couple: "KO KO & CHIT CHIT",
+    couple: "KO & CHIT",
     dateLine: "Sunday, March 21, 2027",
     placeLine: "Tokyo",
     units: ["Days", "Hours", "Min", "Sec"] as const,
     scroll: "Open the invitation",
-    formalEyebrow: "A letter",
     formalTitle: "Formal Invitation",
     formal: FORMAL_EN,
     venueEyebrow: "The afternoon",
@@ -84,10 +83,6 @@ export const copy = {
     galleryNext: "Next photograph",
     galleryOpen: "View photograph",
     galleryClose: "Close photograph",
-    dressEyebrow: "Attire",
-    dressTitle: "Dress Code",
-    dressLead: "A quiet palette of champagne, gold, slate blue, and sage.",
-    dressChosen: "Chosen",
     rsvpEyebrow: "Your reply",
     rsvpTitle: "Kindly reply",
     rsvpLead: "Tell us whether you will be with us on the twenty-first.",
@@ -104,18 +99,17 @@ export const copy = {
     wishes: "Wishes & Blessings for the Couple",
     send: "Send reply",
     thanks: "Your reply is sealed with the golden key.",
-    thanksLead: "KO KO & CHIT CHIT will be so glad to know.",
+    thanksLead: "KO & CHIT will be so glad to know.",
     mute: "Mute music",
     unmute: "Unmute music",
   },
   my: {
     kicker: "မင်္ဂလာပွဲ",
-    couple: "မောင်ကိုကို & မချစ်ချစ်",
+    couple: "ကိုကို & ချစ်ချစ်",
     dateLine: "၂၀၂၇ ခုနှစ်၊ မတ်လ ၂၁ ရက်၊ တနင်္ဂနွေနေ့",
     placeLine: "တိုကျို",
     units: ["ရက်", "နာရီ", "မိနစ်", "စက္ကန့်"] as const,
     scroll: "ဖိတ်ကြားလွှာကို ဖွင့်ပါ",
-    formalEyebrow: "ဖိတ်စာ",
     formalTitle: "မင်္ဂလာဖိတ်ကြားလွှာ",
     formal: FORMAL_MY,
     venueEyebrow: "နေ့လည်ခင်း",
@@ -135,10 +129,6 @@ export const copy = {
     galleryNext: "နောက်ပုံ",
     galleryOpen: "ပုံကို ကြည့်ရန်",
     galleryClose: "ပုံကို ပိတ်ရန်",
-    dressEyebrow: "ဝတ်စားဆင်ယင်မှု",
-    dressTitle: "Dress Code",
-    dressLead: "ရှန်ပိန်၊ ရွှေ၊ စလိတ်အပြာ နှင့် ဆေ့ဂျ် တို့၏ တိတ်ဆိတ်သော အရောင်များ။",
-    dressChosen: "ရွေးချယ်ထားသည်",
     rsvpEyebrow: "အကြောင်းပြန်စာ",
     rsvpTitle: "တက်ရောက်ရန် အကြောင်းပြန်ပါ",
     rsvpLead: "မတ်လ ၂၁ ရက်နေ့တွင် အတူရှိမည်လား ပြောပြပါ။",
@@ -155,18 +145,17 @@ export const copy = {
     wishes: "စုံတွဲအတွက် ဆုတောင်းစကား",
     send: "အကြောင်းပြန်မည်",
     thanks: "ရွှေသော့ဖြင့် အကြောင်းပြန်စာကို တံဆိပ်ခတ်ပြီးပါပြီ။",
-    thanksLead: "မောင်ကိုကို နှင့် မချစ်ချစ် ဝမ်းသာကြပါလိမ့်မည်။",
+    thanksLead: "ကိုကို နှင့် ချစ်ချစ် ဝမ်းသာကြပါလိမ့်မည်။",
     mute: "တေးကို ပိတ်ရန်",
     unmute: "တေးကို ဖွင့်ရန်",
   },
   ja: {
     kicker: "ご婚礼",
-    couple: "KO KO & CHIT CHIT",
+    couple: "KO & CHIT",
     dateLine: "2027年3月21日（日）",
     placeLine: "東京",
     units: ["日", "時間", "分", "秒"] as const,
     scroll: "招待状を開く",
-    formalEyebrow: "ご挨拶",
     formalTitle: "ご婚礼のご案内",
     formal: FORMAL_JA,
     venueEyebrow: "当日",
@@ -186,10 +175,6 @@ export const copy = {
     galleryNext: "次の写真",
     galleryOpen: "写真を見る",
     galleryClose: "写真を閉じる",
-    dressEyebrow: "服装",
-    dressTitle: "ドレスコード",
-    dressLead: "シャンパン、ゴールド、スレートブルー、セージの静かな配色で。",
-    dressChosen: "選択中",
     rsvpEyebrow: "ご返事",
     rsvpTitle: "ご出欠のお願い",
     rsvpLead: "3月21日、ご一緒いただけますでしょうか。",
@@ -206,7 +191,7 @@ export const copy = {
     wishes: "お二人へのお祝いの言葉",
     send: "返事を送る",
     thanks: "金の鍵にてご返事を承りました。",
-    thanksLead: "KO KO と CHIT CHIT が喜んでおります。",
+    thanksLead: "KO と CHIT が喜んでおります。",
     mute: "音楽を消す",
     unmute: "音楽を鳴らす",
   },
