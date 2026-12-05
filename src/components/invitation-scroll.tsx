@@ -179,6 +179,7 @@ export function InvitationScroll({ language }: { language: Language }) {
   const guestTotal = 1 + accompanyingCount(company);
   const labelClass = `field-label text-xs font-medium leading-relaxed text-[#7A6236] ${script}`;
   const inputClass = "field text-xs leading-relaxed sm:text-sm placeholder:text-xs placeholder:text-[#8C7B6B]/70";
+  const choiceClass = `choice !px-3 !py-2 !text-[12px] leading-normal font-normal ${script}`;
 
   function onReply(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -387,23 +388,23 @@ export function InvitationScroll({ language }: { language: Language }) {
             </label>
             <fieldset className="grid grid-cols-2 gap-2">
               <legend className="sr-only">Side</legend>
-              <label className={`choice ${script}`}>
-                <input type="radio" name="side" value="groom" required />
+              <label className={choiceClass}>
+                <input className="h-3 w-3 shrink-0" type="radio" name="side" value="groom" required />
                 {text.groom}
               </label>
-              <label className={`choice ${script}`}>
-                <input type="radio" name="side" value="bride" />
+              <label className={choiceClass}>
+                <input className="h-3 w-3 shrink-0" type="radio" name="side" value="bride" />
                 {text.bride}
               </label>
             </fieldset>
             <fieldset className="grid gap-2">
               <legend className="sr-only">Attendance</legend>
-              <label className={`choice ${script}`}>
-                <input type="radio" name="attendance" value="accept" required />
+              <label className={choiceClass}>
+                <input className="h-3 w-3 shrink-0" type="radio" name="attendance" value="accept" required />
                 {text.accept}
               </label>
-              <label className={`choice ${script}`}>
-                <input type="radio" name="attendance" value="decline" />
+              <label className={choiceClass}>
+                <input className="h-3 w-3 shrink-0" type="radio" name="attendance" value="decline" />
                 {text.decline}
               </label>
             </fieldset>

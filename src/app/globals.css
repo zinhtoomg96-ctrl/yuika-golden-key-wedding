@@ -447,10 +447,15 @@ body::before {
   border-radius: 0.9rem;
   border: 1px solid #e4d3b0;
   background: #fffaf4;
-  padding: 0.7rem 0.75rem;
-  font-size: 15px;
-  line-height: 1.85;
   cursor: pointer;
+}
+
+.choice input[type="radio"] {
+  width: 0.75rem;
+  height: 0.75rem;
+  margin: 0;
+  flex: none;
+  accent-color: #c5a059;
 }
 
 .choice:has(input:checked) {
