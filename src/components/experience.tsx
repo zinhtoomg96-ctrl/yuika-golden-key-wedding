@@ -105,17 +105,25 @@ export function Experience() {
       <AmbientDrift />
       <KeyholeGate phase={phase} language={language} onUnlock={unlock} onOpen={reveal} />
       {phase !== "locked" && (
-        <div className="pointer-events-none fixed top-4 right-4 left-4 z-50 flex items-start justify-between gap-3">
-          <LanguageSwitch language={language} onChange={setLanguage} />
-          <button
-            type="button"
-            className="mute-button pointer-events-auto"
-            onClick={toggleMute}
-            aria-pressed={muted}
-            aria-label={muted ? text.unmute : text.mute}
-          >
-            {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
-          </button>
+        <div
+          className={`pointer-events-none fixed inset-x-0 top-0 z-[70] ${
+            phase === "open"
+              ? "border-b border-[#C5A059]/30 bg-[#FAF6F0] shadow-[0_8px_24px_rgba(90,70,40,0.06)]"
+              : ""
+          }`}
+        >
+          <div className="flex items-center justify-between gap-3 px-4 pt-[max(0.85rem,env(safe-area-inset-top))] pb-3">
+            <LanguageSwitch language={language} onChange={setLanguage} />
+            <button
+              type="button"
+              className="mute-button pointer-events-auto"
+              onClick={toggleMute}
+              aria-pressed={muted}
+              aria-label={muted ? text.unmute : text.mute}
+            >
+              {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+            </button>
+          </div>
         </div>
       )}
     </div>

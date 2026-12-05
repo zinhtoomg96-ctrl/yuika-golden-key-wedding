@@ -187,7 +187,7 @@ export function InvitationScroll({ language }: { language: Language }) {
   }
 
   return (
-    <article className="mx-auto w-full max-w-[540px] text-[#3e342b]">
+    <article className="mx-auto w-full max-w-[540px] overflow-x-clip text-[#3e342b]">
       <section className="relative flex min-h-svh flex-col justify-end overflow-hidden pt-20" aria-label="KO and CHIT">
         <video
           src="/chandelier-video.mp4"
@@ -329,7 +329,7 @@ export function InvitationScroll({ language }: { language: Language }) {
 
       <PhotoGallery language={language} />
 
-      <section id="countdown" className="relative w-full bg-[#FAF6F0] px-3 pt-2 pb-16 text-center" aria-label="Countdown">
+      <section id="countdown" className="relative w-full overflow-x-clip bg-[#FAF6F0] px-3 pt-2 pb-16 text-center" aria-label="Countdown">
         <CountdownFlourish />
         <dl className="mx-auto mt-5 flex items-start justify-center">
           {(parts ?? [0, 0, 0, 0]).map((value, index) => (
@@ -362,8 +362,18 @@ export function InvitationScroll({ language }: { language: Language }) {
 
       <section id="rsvp" className="px-6 pb-20">
         <Unfold>
-        <p className={`mb-3 text-center text-xs leading-relaxed text-[#C5A059] sm:text-sm ${script}`}>
-          {text.rsvpDeadline}
+        <p className="mb-4 flex justify-center">
+          <span
+            className={`inline-flex max-w-full items-center justify-center gap-2 rounded-full border border-[#C5A059] bg-[#F5EAD2]/80 px-4 py-1.5 text-center text-xs font-medium leading-relaxed text-[#6E4D14] shadow-[0_2px_10px_rgba(197,160,89,0.18)] sm:text-[13px] ${script}`}
+          >
+            <span className="shrink-0 text-[#C5A059]" aria-hidden>
+              ✦
+            </span>
+            <span className="min-w-0">{text.rsvpDeadline}</span>
+            <span className="shrink-0 text-[#C5A059]" aria-hidden>
+              ✦
+            </span>
+          </span>
         </p>
         <h2 className={`text-center text-xl leading-relaxed text-[#2f281f] sm:text-2xl ${script}`}>{text.rsvpTitle}</h2>
         {sent ? (
