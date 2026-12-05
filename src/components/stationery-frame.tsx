@@ -1,3 +1,5 @@
+import type { Ref } from "react";
+
 function BaroqueCorner() {
   return (
     <svg viewBox="0 0 140 140" className="h-full w-full" fill="none" aria-hidden>
@@ -37,35 +39,36 @@ function SideSpray() {
   );
 }
 
-export function MonogramCrest() {
+export function MonogramCrest({ nameRef }: { nameRef?: Ref<HTMLHeadingElement | null> }) {
   return (
-    <svg viewBox="0 0 220 96" className="mb-2 h-[4.6rem] w-[11rem]" fill="none" aria-hidden>
-      <path d="M96 78C62 74 38 56 42 28c10 12 28 20 46 16" stroke="#C5A059" strokeWidth="0.95" />
-      <path d="M124 78C158 74 182 56 178 28c-10 12-28 20-46 16" stroke="#C5A059" strokeWidth="0.95" />
-      <path d="M100 74c-8 8-22 10-34 4" stroke="#E8D7A8" strokeWidth="0.6" />
-      <path d="M120 74c8 8 22 10 34 4" stroke="#E8D7A8" strokeWidth="0.6" />
-      <path d="M52 36c8 2 10 9 5 13-7-1-10-7-5-13z" stroke="#C5A059" strokeWidth="0.7" fill="#C5A059" fillOpacity="0.16" />
-      <path d="M48 50c8 3 9 10 3 14-7-2-9-8-3-14z" stroke="#C5A059" strokeWidth="0.7" fill="#C5A059" fillOpacity="0.14" />
-      <path d="M58 24c7 4 8 10 2 14-6-2-8-8-2-14z" stroke="#C5A059" strokeWidth="0.65" fill="#C5A059" fillOpacity="0.12" />
-      <path d="M70 18c6 5 6 11 1 14-5-3-7-8-1-14z" stroke="#E4C77A" strokeWidth="0.6" fill="#C5A059" fillOpacity="0.1" />
-      <path d="M168 36c-8 2-10 9-5 13 7-1 10-7 5-13z" stroke="#C5A059" strokeWidth="0.7" fill="#C5A059" fillOpacity="0.16" />
-      <path d="M172 50c-8 3-9 10-3 14 7-2 9-8 3-14z" stroke="#C5A059" strokeWidth="0.7" fill="#C5A059" fillOpacity="0.14" />
-      <path d="M162 24c-7 4-8 10-2 14 6-2 8-8 2-14z" stroke="#C5A059" strokeWidth="0.65" fill="#C5A059" fillOpacity="0.12" />
-      <path d="M150 18c-6 5-6 11-1 14 5-3 7-8 1-14z" stroke="#E4C77A" strokeWidth="0.6" fill="#C5A059" fillOpacity="0.1" />
-      <text
-        x="110"
-        y="54"
-        textAnchor="middle"
-        fill="#8C6823"
-        fontSize="17"
-        letterSpacing="1.6"
-        fontFamily="var(--font-cinzel), 'Times New Roman', serif"
+    <div className="relative mx-auto w-64 sm:w-72">
+      <svg viewBox="0 0 360 156" className="block h-auto w-full" fill="none" aria-hidden>
+        <path d="M166 128C108 120 46 94 34 62 52 32 114 16 166 30" stroke="#C5A059" strokeWidth="1.05" />
+        <path d="M194 128C252 120 314 94 326 62 308 32 246 16 194 30" stroke="#C5A059" strokeWidth="1.05" />
+        <path d="M160 120C112 110 64 88 54 64 68 40 122 26 160 38" stroke="#E8D7A8" strokeWidth="0.7" />
+        <path d="M200 120C248 110 296 88 306 64 292 40 238 26 200 38" stroke="#E8D7A8" strokeWidth="0.7" />
+        <path d="M44 68c12 1 16 9 9 14-10-1-14-8-9-14z" stroke="#C5A059" strokeWidth="0.7" fill="#C5A059" fillOpacity="0.16" />
+        <path d="M56 46c10 3 12 11 5 15-9-1-13-8-5-15z" stroke="#C5A059" strokeWidth="0.65" fill="#C5A059" fillOpacity="0.14" />
+        <path d="M78 30c9 4 10 12 3 15-8-2-11-9-3-15z" stroke="#C5A059" strokeWidth="0.6" fill="#C5A059" fillOpacity="0.12" />
+        <path d="M58 90c9 4 10 12 3 16-8-2-11-9-3-16z" stroke="#C5A059" strokeWidth="0.65" fill="#C5A059" fillOpacity="0.14" />
+        <path d="M84 108c8 4 9 11 2 14-7-2-9-8-2-14z" stroke="#E4C77A" strokeWidth="0.6" fill="#C5A059" fillOpacity="0.1" />
+        <path d="M316 68c-12 1-16 9-9 14 10-1 14-8 9-14z" stroke="#C5A059" strokeWidth="0.7" fill="#C5A059" fillOpacity="0.16" />
+        <path d="M304 46c-10 3-12 11-5 15 9-1 13-8 5-15z" stroke="#C5A059" strokeWidth="0.65" fill="#C5A059" fillOpacity="0.14" />
+        <path d="M282 30c-9 4-10 12-3 15 8-2 11-9 3-15z" stroke="#C5A059" strokeWidth="0.6" fill="#C5A059" fillOpacity="0.12" />
+        <path d="M302 90c-9 4-10 12-3 16 8-2 11-9 3-16z" stroke="#C5A059" strokeWidth="0.65" fill="#C5A059" fillOpacity="0.14" />
+        <path d="M276 108c-8 4-9 11-2 14 7-2 9-8 2-14z" stroke="#E4C77A" strokeWidth="0.6" fill="#C5A059" fillOpacity="0.1" />
+        <path d="M148 20h64" stroke="#C5A059" strokeWidth="0.55" />
+        <circle cx="180" cy="20" r="1.7" fill="#E7C878" />
+        <path d="M148 136h64" stroke="#C5A059" strokeWidth="0.55" />
+        <circle cx="180" cy="136" r="1.5" fill="#E7C878" />
+      </svg>
+      <h1
+        ref={nameRef}
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap font-serif text-lg tracking-[0.2em] text-[#8C6823] sm:text-xl"
       >
-        K & C
-      </text>
-      <path d="M86 80h48" stroke="#C5A059" strokeWidth="0.65" />
-      <circle cx="110" cy="80" r="1.5" fill="#E7C878" />
-    </svg>
+        KO & CHIT
+      </h1>
+    </div>
   );
 }
 

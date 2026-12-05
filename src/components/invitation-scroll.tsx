@@ -209,14 +209,11 @@ export function InvitationScroll({ language }: { language: Language }) {
         />
         <ChandelierDust />
         <div className="relative z-20 flex flex-col items-center px-6 pb-10 text-center">
-          <MonogramCrest />
           <p className={`text-xs leading-relaxed tracking-[0.28em] text-[#6E5019] uppercase ${language === "en" ? "font-cinzel" : script}`}>
             {text.kicker}
           </p>
-          <h1 className="hero-name mt-2 text-balance font-serif text-2xl leading-relaxed tracking-[0.22em] sm:text-3xl">
-            KO & CHIT
-          </h1>
-          <div className="portrait-locket mt-6">
+          <MonogramCrest />
+          <div className="portrait-locket mt-5">
             <Image
               src={HERO_PORTRAIT}
               alt={text.couple}

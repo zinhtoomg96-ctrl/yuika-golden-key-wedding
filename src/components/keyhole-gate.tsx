@@ -215,13 +215,6 @@ export function KeyholeGate({
             transition={{ delay: drop ? 0 : 0.86, duration: drop ? 0.85 : 0, ease: emergeEase }}
           >
             <div className="relative flex flex-col items-center">
-              <motion.div
-                initial={{ opacity: 0, y: 12, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 0.8, ease: emergeEase }}
-              >
-                <MonogramCrest />
-              </motion.div>
               <motion.p
                 className={`text-[0.68rem] tracking-[0.42em] text-[#6E5019] uppercase ${language === "en" ? "font-cinzel" : script}`}
                 initial={{ opacity: 0, y: 12, scale: 0.96 }}
@@ -230,15 +223,13 @@ export function KeyholeGate({
               >
                 {text.kicker}
               </motion.p>
-              <motion.h1
-                ref={nameRef}
-                className="hero-name mt-2 text-balance font-serif text-2xl leading-relaxed tracking-[0.22em] sm:text-3xl"
+              <motion.div
                 initial={{ opacity: 0, y: 12, scale: 0.96 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 0.72, delay: 0.08, ease: emergeEase }}
+                transition={{ duration: 0.8, ease: emergeEase }}
               >
-                KO & CHIT
-              </motion.h1>
+                <MonogramCrest nameRef={nameRef} />
+              </motion.div>
               <motion.div
                 className="absolute top-[calc(100%+1.5rem)] left-1/2 -translate-x-1/2"
                 initial={{ opacity: 0, scale: 0.94, filter: "blur(6px)" }}
