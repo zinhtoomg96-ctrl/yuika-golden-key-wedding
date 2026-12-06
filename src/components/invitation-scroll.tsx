@@ -12,8 +12,8 @@ import { HERO_PORTRAIT } from "@/lib/photos";
 
 const unfoldEase = [0.22, 1, 0.36, 1] as const;
 
-/** Paste the Google Apps Script web app URL here when NEXT_PUBLIC_GOOGLE_SHEET_WEBHOOK_URL is not set. */
-const GOOGLE_SHEET_WEBHOOK_FALLBACK = "";
+const GOOGLE_SHEET_WEBHOOK_URL =
+  "https://script.google.com/macros/s/AKfycbwAsUIO67UM3MmLpF3Jy7Jo43tkrJ8hxIAWJnO048C97K3bp7goNtY_SxvH-o1k1Fnbng/exec";
 
 function Unfold({ children }: { children: ReactNode }) {
   return (
@@ -192,33 +192,37 @@ export function InvitationScroll({ language }: { language: Language }) {
     if (sending) return;
 
     const data = new FormData(event.currentTarget);
-    const payload = {
-      timestamp: new Date().toISOString(),
-      name: String(data.get("name") ?? "").trim(),
-      phone: String(data.get("phone") ?? "").trim(),
-      email: String(data.get("email") ?? "").trim(),
-      side: String(data.get("side") ?? ""),
-      attendance: String(data.get("attendance") ?? ""),
-      accompanyingGuests: company.trim(),
-      totalGuests: guestTotal,
-      hasChildren: hasChildren ? "yes" : "no",
-      childDetails: hasChildren ? childDetails.trim() : "",
-      dietary: String(data.get("diet") ?? "").trim(),
-    };
+    const name = String(data.get("name") ?? "").trim();
+    const phone = String(data.get("phone") ?? "").trim();
+    const email = String(data.get("email") ?? "").trim();
+    const side = String(data.get("side") ?? "");
+    const attendance = String(data.get("attendance") ?? "");
+    const accompanyingGuests = company.trim();
+    const totalGuests = guestTotal;
+    const hasChildrenValue = hasChildren ? "yes" : "no";
+    const childDetailsValue = hasChildren ? childDetails.trim() : "";
+    const dietary = String(data.get("diet") ?? "").trim();
 
     setSending(true);
-    const webhookUrl = process.env.NEXT_PUBLIC_GOOGLE_SHEET_WEBHOOK_URL || GOOGLE_SHEET_WEBHOOK_FALLBACK;
 
     try {
-      if (webhookUrl) {
-        // text/plain keeps this a simple no-cors request. The body is JSON.
-        await fetch(webhookUrl, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload),
-        });
-      }
+      await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          name,
+          phone,
+          email,
+          side,
+          attendance,
+          accompanyingGuests,
+          totalGuests,
+          hasChildren: hasChildrenValue,
+          childDetails: childDetailsValue,
+          dietary,
+        }),
+      });
     } catch {
       // A no-cors webhook does not expose a readable response.
     } finally {
