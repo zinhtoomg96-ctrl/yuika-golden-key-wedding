@@ -4,7 +4,7 @@ import { ChevronDown, MapPin } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
-import { ChandelierDust, GoldConfetti } from "@/components/gold-dust";
+import { ChandelierDust } from "@/components/gold-dust";
 import { PhotoGallery } from "@/components/photo-gallery";
 import { WEDDING_AT, MAPS_URL, copy, type Language } from "@/lib/copy";
 import { MonogramCrest } from "@/components/stationery-frame";
@@ -22,6 +22,12 @@ const DEADLINE_CLOSED_MESSAGE = {
   my: "မင်္ဂလာပွဲ တက်ရောက် မရောက် ဖြည့်သည့်ဖောင်သည် သတ်မှတ်ထားသည့်ရက်ကျော်သွားသည့်အတွက်ကြောင့် တက်ရောက်မည်ဆိုပါက သတို့သား၊ သတို့သမီးအားတိုက်ရိုက် အကြောင်းကြားပေးပါရန် မေတ္တာရပ်ခံအပ်ပါသည် ခင်ဗျာ/ရှင်",
   ja: "ご出欠回答の受付期限を過ぎておりますため、ご出席をご希望される場合は、新郎新婦へ直接ご連絡くださいますようお願い申し上げます。",
   en: "The deadline for submitting the RSVP form has passed. If you wish to attend the wedding, we kindly ask that you notify the bride and groom directly.",
+} as const;
+
+const THANK_YOU_MESSAGE = {
+  my: "ဖိတ်စာအား ဖြည့်သွင်းအကြောင်းပြန်ပေးသည့်အတွက် အထူးကျေးဇူးတင်ရှိပါသည်",
+  ja: "ご回答いただき誠にありがとうございます",
+  en: "Thank you very much for submitting your RSVP.",
 } as const;
 
 function Unfold({ children }: { children: ReactNode }) {
@@ -186,7 +192,7 @@ export function InvitationScroll({ language }: { language: Language }) {
   const script = face(language);
   const parts = useCountdown(WEDDING_AT);
   const reduce = useReducedMotion();
-  const [sent, setSent] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
   const [deadlineClosed, setDeadlineClosed] = useState(false);
   const [sending, setSending] = useState(false);
   const [company, setCompany] = useState("");
@@ -196,11 +202,11 @@ export function InvitationScroll({ language }: { language: Language }) {
   const labelClass = `field-label text-xs font-medium leading-relaxed text-[#7A6236] ${script}`;
   const inputClass = "field text-xs leading-relaxed sm:text-sm placeholder:text-xs placeholder:text-[#8C7B6B]/70";
   const choiceClass = `choice !px-3 !py-2 !text-[12px] leading-normal font-normal ${script}`;
-  const showClosedNotice = deadlineClosed && !sent;
+  const showClosedNotice = deadlineClosed && !isSubmitted;
 
   useEffect(() => {
     try {
-      if (window.localStorage.getItem(RSVP_SENT_KEY) === "1") setSent(true);
+      if (window.localStorage.getItem(RSVP_SENT_KEY) === "1") setIsSubmitted(true);
     } catch {
       // Private browsing can block storage. The in-session reply still stands.
     }
@@ -252,7 +258,7 @@ export function InvitationScroll({ language }: { language: Language }) {
         // Private browsing can block storage. The in-session reply still stands.
       }
       setSending(false);
-      setSent(true);
+      setIsSubmitted(true);
     }
   }
 
@@ -432,7 +438,7 @@ export function InvitationScroll({ language }: { language: Language }) {
 
       <section id="rsvp" className="px-6 pb-20">
         <Unfold>
-        {deadlineClosed ? null : (
+        {isSubmitted || deadlineClosed ? null : (
           <p className="mb-4 flex justify-center">
             <span
               className={`inline-flex max-w-full items-center justify-center gap-2 rounded-full border border-[#C5A059] bg-[#F5EAD2]/80 px-4 py-1.5 text-center text-xs font-medium leading-relaxed text-[#6E4D14] shadow-[0_2px_10px_rgba(197,160,89,0.18)] sm:text-[13px] ${script}`}
@@ -448,12 +454,10 @@ export function InvitationScroll({ language }: { language: Language }) {
           </p>
         )}
         <h2 className={`text-center text-xl leading-relaxed text-[#2f281f] sm:text-2xl ${script}`}>{text.rsvpTitle}</h2>
-        {sent ? (
-          <div className="letter mt-8 text-center">
-            <GoldConfetti />
-            <p className={`text-xl leading-relaxed text-[#2f281f] sm:text-2xl ${script}`}>{text.thanks}</p>
-            <p className={`mt-3 text-[15px] leading-loose text-[#6d5c4a] ${script}`}>{text.thanksLead}</p>
-          </div>
+        {isSubmitted ? (
+          <p className={`mt-8 bg-[#FBF6EC]/90 border border-[#C5A059] rounded-2xl p-6 text-center leading-relaxed text-[#5C4018] shadow-sm ${script}`}>
+            {THANK_YOU_MESSAGE[language]}
+          </p>
         ) : showClosedNotice ? (
           <p className={`mt-8 bg-[#FBF6EC]/90 border border-[#C5A059] rounded-2xl p-6 text-center leading-relaxed text-[#5C4018] shadow-sm ${script}`}>
             {DEADLINE_CLOSED_MESSAGE[language]}
