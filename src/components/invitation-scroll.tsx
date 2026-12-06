@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronDown, MapPin } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { ChandelierDust, GoldConfetti } from "@/components/gold-dust";
@@ -11,6 +11,9 @@ import { MonogramCrest } from "@/components/stationery-frame";
 import { HERO_PORTRAIT } from "@/lib/photos";
 
 const unfoldEase = [0.22, 1, 0.36, 1] as const;
+
+/** Paste the Google Apps Script web app URL here when NEXT_PUBLIC_GOOGLE_SHEET_WEBHOOK_URL is not set. */
+const GOOGLE_SHEET_WEBHOOK_FALLBACK = "";
 
 function Unfold({ children }: { children: ReactNode }) {
   return (
@@ -175,15 +178,53 @@ export function InvitationScroll({ language }: { language: Language }) {
   const parts = useCountdown(WEDDING_AT);
   const reduce = useReducedMotion();
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
   const [company, setCompany] = useState("");
+  const [hasChildren, setHasChildren] = useState(false);
+  const [childDetails, setChildDetails] = useState("");
   const guestTotal = 1 + accompanyingCount(company);
   const labelClass = `field-label text-xs font-medium leading-relaxed text-[#7A6236] ${script}`;
   const inputClass = "field text-xs leading-relaxed sm:text-sm placeholder:text-xs placeholder:text-[#8C7B6B]/70";
   const choiceClass = `choice !px-3 !py-2 !text-[12px] leading-normal font-normal ${script}`;
 
-  function onReply(event: FormEvent<HTMLFormElement>) {
+  async function onReply(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSent(true);
+    if (sending) return;
+
+    const data = new FormData(event.currentTarget);
+    const payload = {
+      timestamp: new Date().toISOString(),
+      name: String(data.get("name") ?? "").trim(),
+      phone: String(data.get("phone") ?? "").trim(),
+      email: String(data.get("email") ?? "").trim(),
+      side: String(data.get("side") ?? ""),
+      attendance: String(data.get("attendance") ?? ""),
+      accompanyingGuests: company.trim(),
+      totalGuests: guestTotal,
+      hasChildren: hasChildren ? "yes" : "no",
+      childDetails: hasChildren ? childDetails.trim() : "",
+      dietary: String(data.get("diet") ?? "").trim(),
+    };
+
+    setSending(true);
+    const webhookUrl = process.env.NEXT_PUBLIC_GOOGLE_SHEET_WEBHOOK_URL || GOOGLE_SHEET_WEBHOOK_FALLBACK;
+
+    try {
+      if (webhookUrl) {
+        // text/plain keeps this a simple no-cors request. The body is JSON.
+        await fetch(webhookUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload),
+        });
+      }
+    } catch {
+      // A no-cors webhook does not expose a readable response.
+    } finally {
+      setSending(false);
+      setSent(true);
+    }
   }
 
   return (
@@ -393,6 +434,17 @@ export function InvitationScroll({ language }: { language: Language }) {
               <span className={labelClass}>{text.phone}</span>
               <input className={inputClass} name="phone" required placeholder={text.phoneHint} autoComplete="tel" />
             </label>
+            <label className="block">
+              <span className={labelClass}>{text.email}</span>
+              <input
+                className={inputClass}
+                type="email"
+                name="email"
+                inputMode="email"
+                autoComplete="email"
+                placeholder={text.emailHint}
+              />
+            </label>
             <fieldset className="grid grid-cols-2 gap-2">
               <legend className="sr-only">Side</legend>
               <label className={choiceClass}>
@@ -425,6 +477,61 @@ export function InvitationScroll({ language }: { language: Language }) {
                 onChange={(event) => setCompany(event.target.value)}
               />
             </label>
+            <fieldset>
+              <legend className={labelClass}>{text.children}</legend>
+              <div className="grid grid-cols-2 gap-2">
+                <label className={choiceClass}>
+                  <input
+                    className="h-3 w-3 shrink-0"
+                    type="radio"
+                    name="hasChildren"
+                    value="no"
+                    checked={!hasChildren}
+                    onChange={() => {
+                      setHasChildren(false);
+                      setChildDetails("");
+                    }}
+                  />
+                  {text.childrenNo}
+                </label>
+                <label className={choiceClass}>
+                  <input
+                    className="h-3 w-3 shrink-0"
+                    type="radio"
+                    name="hasChildren"
+                    value="yes"
+                    checked={hasChildren}
+                    onChange={() => setHasChildren(true)}
+                  />
+                  {text.childrenYes}
+                </label>
+              </div>
+            </fieldset>
+            <AnimatePresence initial={false}>
+              {hasChildren ? (
+                <motion.div
+                  key="child-details"
+                  className="overflow-hidden"
+                  initial={reduce ? false : { opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: "auto" }}
+                  exit={reduce ? { opacity: 0 } : { opacity: 0, height: 0 }}
+                  transition={{ duration: reduce ? 0 : 0.35, ease: unfoldEase }}
+                >
+                  <label className="block">
+                    <span className={labelClass}>{text.childDetails}</span>
+                    <input
+                      className={inputClass}
+                      name="childDetails"
+                      required
+                      placeholder={text.childDetailsHint}
+                      value={childDetails}
+                      autoComplete="off"
+                      onChange={(event) => setChildDetails(event.target.value)}
+                    />
+                  </label>
+                </motion.div>
+              ) : null}
+            </AnimatePresence>
             <label className="block">
               <span className={labelClass}>{text.guestCount}</span>
               <input className={`${inputClass} tabular-nums`} name="guests" readOnly value={guestTotal} aria-live="polite" />
@@ -439,14 +546,18 @@ export function InvitationScroll({ language }: { language: Language }) {
             </label>
             <motion.button
               type="submit"
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              className={`gold-button gold-shimmer w-full ${language === "my" ? "is-my" : language === "ja" ? "is-ja" : ""}`}
+              disabled={sending}
+              whileHover={sending ? undefined : { scale: 1.03 }}
+              whileTap={sending ? undefined : { scale: 0.97 }}
+              className={`gold-button gold-shimmer w-full disabled:opacity-60 ${language === "my" ? "is-my" : language === "ja" ? "is-ja" : ""}`}
             >
               {text.send}
             </motion.button>
           </form>
         )}
+        <p className={`mt-6 whitespace-pre-line text-center text-[12px] leading-relaxed text-[#7A6236] ${script}`}>
+          {text.arrivalNote}
+        </p>
         <p className="mt-14 text-center font-cinzel text-xs tracking-[0.14em] text-[#c5a059]">
           Designed by Yuika-jp-digital invitation
         </p>
