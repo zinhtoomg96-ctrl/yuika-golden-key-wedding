@@ -203,7 +203,7 @@ export function KeyholeGate({
           <p className="font-cinzel text-[10px] tracking-[0.28em] text-[#9B855B] uppercase sm:text-[11px]">
             YOU ARE INVITED
           </p>
-          <p className="mt-1 font-cinzel text-[10px] tracking-[0.28em] text-[#9B855B] uppercase sm:text-[11px]">
+          <p className="mt-1 font-invite text-xs font-normal italic tracking-[0.08em] text-[#9A772F]/90 sm:text-[13px]">
             The wedding of
           </p>
           <p className="mt-0.5 text-3xl font-medium italic tracking-[0.04em] text-[#7D5A18] drop-shadow-[0_1px_1px_rgba(255,255,255,0.85)] sm:text-[38px]">
