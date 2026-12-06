@@ -16,7 +16,7 @@ const GOOGLE_SHEET_WEBHOOK_URL =
   "https://script.google.com/macros/s/AKfycbxO6V9HvE70qLEHNgVs8SlESMh-hBw042Y2hrgJFUCtFTJiZ7nv5eqRl7esjnTmazjcnQ/exec";
 
 const RSVP_DEADLINE_AT = "2027-03-07T23:59:59+09:00";
-const RSVP_SENT_KEY = "royal-golden-key-rsvp-submitted";
+const RSVP_SENT_KEY = "yuika_rsvp_submitted_v2";
 
 const DEADLINE_CLOSED_MESSAGE = {
   my: "မင်္ဂလာပွဲ တက်ရောက် မရောက် ဖြည့်သည့်ဖောင်သည် သတ်မှတ်ထားသည့်ရက်ကျော်သွားသည့်အတွက်ကြောင့် တက်ရောက်မည်ဆိုပါက သတို့သား၊ သတို့သမီးအားတိုက်ရိုက် အကြောင်းကြားပေးပါရန် မေတ္တာရပ်ခံအပ်ပါသည် ခင်ဗျာ/ရှင်",
@@ -25,9 +25,9 @@ const DEADLINE_CLOSED_MESSAGE = {
 } as const;
 
 const THANK_YOU_MESSAGE = {
-  my: "ဖိတ်စာအား ဖြည့်သွင်းအကြောင်းပြန်ပေးသည့်အတွက် အထူးကျေးဇူးတင်ရှိပါသည်",
-  ja: "ご回答いただき誠にありがとうございます",
-  en: "Thank you very much for submitting your RSVP.",
+  my: "မင်္ဂလာပွဲ ဖိတ်ကြားမှုကို အချိန်ပေးပြီး အကြောင်းပြန်ပေးတဲ့အတွက် အထူးပင်ကျေးဇူးတင်ရှိပါတယ်။\nကျွန်တော်/ကျွန်မတို့ရဲ့ အမှတ်တရနေ့လေးမှာ အတူတကွ ပျော်ရွှင်စွာ ဆင်နွှဲနိုင်ဖို့ မျှော်လင့်နေပါတယ်",
+  ja: "このたびはご多用の中、ご出欠のお返事をいただき誠にありがとうございます。\n大切な記念の一日を皆様と共に楽しく過ごせますことを、心より楽しみにしております。",
+  en: "Thank you very much for taking the time to RSVP to our wedding invitation.\nWe look forward to celebrating this memorable day joyfully together with you.",
 } as const;
 
 const DUPLICATE_MESSAGE = {
@@ -210,7 +210,7 @@ export function InvitationScroll({ language }: { language: Language }) {
   const inputClass = "field text-xs leading-relaxed sm:text-sm placeholder:text-xs placeholder:text-[#8C7B6B]/70";
   const choiceClass = `choice !px-3 !py-2 !text-[12px] leading-normal font-normal ${script}`;
   const showClosedNotice = deadlineClosed && !isSubmitted && !isDuplicate;
-  const noticeCardClass = `mt-8 bg-[#FBF6EC]/90 border border-[#C5A059] rounded-2xl p-6 text-center leading-relaxed text-[#5C4018] shadow-sm ${script}`;
+  const noticeCardClass = `mt-8 whitespace-pre-line bg-[#FBF6EC]/90 border border-[#C5A059] rounded-2xl p-6 text-center leading-relaxed text-[#5C4018] shadow-sm ${script}`;
 
   useEffect(() => {
     try {
