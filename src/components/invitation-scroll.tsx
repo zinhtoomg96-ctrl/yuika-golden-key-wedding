@@ -15,6 +15,15 @@ const unfoldEase = [0.22, 1, 0.36, 1] as const;
 const GOOGLE_SHEET_WEBHOOK_URL =
   "https://script.google.com/macros/s/AKfycbxO6V9HvE70qLEHNgVs8SlESMh-hBw042Y2hrgJFUCtFTJiZ7nv5eqRl7esjnTmazjcnQ/exec";
 
+const RSVP_DEADLINE_AT = "2027-03-07T23:59:59+09:00";
+const RSVP_SENT_KEY = "royal-golden-key-rsvp-submitted";
+
+const DEADLINE_CLOSED_MESSAGE = {
+  my: "မင်္ဂလာပွဲ တက်ရောက် မရောက် ဖြည့်သည့်ဖောင်သည် သတ်မှတ်ထားသည့်ရက်ကျော်သွားသည့်အတွက်ကြောင့် တက်ရောက်မည်ဆိုပါက သတို့သား၊ သတို့သမီးအားတိုက်ရိုက် အကြောင်းကြားပေးပါရန် မေတ္တာရပ်ခံအပ်ပါသည် ခင်ဗျာ/ရှင်",
+  ja: "ご出欠回答の受付期限を過ぎておりますため、ご出席をご希望される場合は、新郎新婦へ直接ご連絡くださいますようお願い申し上げます。",
+  en: "The deadline for submitting the RSVP form has passed. If you wish to attend the wedding, we kindly ask that you notify the bride and groom directly.",
+} as const;
+
 function Unfold({ children }: { children: ReactNode }) {
   return (
     <div style={{ perspective: "1000px" }}>
@@ -178,6 +187,7 @@ export function InvitationScroll({ language }: { language: Language }) {
   const parts = useCountdown(WEDDING_AT);
   const reduce = useReducedMotion();
   const [sent, setSent] = useState(false);
+  const [deadlineClosed, setDeadlineClosed] = useState(false);
   const [sending, setSending] = useState(false);
   const [company, setCompany] = useState("");
   const [hasChildren, setHasChildren] = useState(false);
@@ -186,6 +196,16 @@ export function InvitationScroll({ language }: { language: Language }) {
   const labelClass = `field-label text-xs font-medium leading-relaxed text-[#7A6236] ${script}`;
   const inputClass = "field text-xs leading-relaxed sm:text-sm placeholder:text-xs placeholder:text-[#8C7B6B]/70";
   const choiceClass = `choice !px-3 !py-2 !text-[12px] leading-normal font-normal ${script}`;
+  const showClosedNotice = deadlineClosed && !sent;
+
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem(RSVP_SENT_KEY) === "1") setSent(true);
+    } catch {
+      // Private browsing can block storage. The in-session reply still stands.
+    }
+    setDeadlineClosed(Date.now() > new Date(RSVP_DEADLINE_AT).getTime());
+  }, []);
 
   async function onReply(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -226,6 +246,11 @@ export function InvitationScroll({ language }: { language: Language }) {
     } catch {
       // A no-cors webhook does not expose a readable response.
     } finally {
+      try {
+        window.localStorage.setItem(RSVP_SENT_KEY, "1");
+      } catch {
+        // Private browsing can block storage. The in-session reply still stands.
+      }
       setSending(false);
       setSent(true);
     }
@@ -407,19 +432,21 @@ export function InvitationScroll({ language }: { language: Language }) {
 
       <section id="rsvp" className="px-6 pb-20">
         <Unfold>
-        <p className="mb-4 flex justify-center">
-          <span
-            className={`inline-flex max-w-full items-center justify-center gap-2 rounded-full border border-[#C5A059] bg-[#F5EAD2]/80 px-4 py-1.5 text-center text-xs font-medium leading-relaxed text-[#6E4D14] shadow-[0_2px_10px_rgba(197,160,89,0.18)] sm:text-[13px] ${script}`}
-          >
-            <span className="shrink-0 text-[#C5A059]" aria-hidden>
-              ✦
+        {deadlineClosed ? null : (
+          <p className="mb-4 flex justify-center">
+            <span
+              className={`inline-flex max-w-full items-center justify-center gap-2 rounded-full border border-[#C5A059] bg-[#F5EAD2]/80 px-4 py-1.5 text-center text-xs font-medium leading-relaxed text-[#6E4D14] shadow-[0_2px_10px_rgba(197,160,89,0.18)] sm:text-[13px] ${script}`}
+            >
+              <span className="shrink-0 text-[#C5A059]" aria-hidden>
+                ✦
+              </span>
+              <span className="min-w-0">{text.rsvpDeadline}</span>
+              <span className="shrink-0 text-[#C5A059]" aria-hidden>
+                ✦
+              </span>
             </span>
-            <span className="min-w-0">{text.rsvpDeadline}</span>
-            <span className="shrink-0 text-[#C5A059]" aria-hidden>
-              ✦
-            </span>
-          </span>
-        </p>
+          </p>
+        )}
         <h2 className={`text-center text-xl leading-relaxed text-[#2f281f] sm:text-2xl ${script}`}>{text.rsvpTitle}</h2>
         {sent ? (
           <div className="letter mt-8 text-center">
@@ -427,6 +454,10 @@ export function InvitationScroll({ language }: { language: Language }) {
             <p className={`text-xl leading-relaxed text-[#2f281f] sm:text-2xl ${script}`}>{text.thanks}</p>
             <p className={`mt-3 text-[15px] leading-loose text-[#6d5c4a] ${script}`}>{text.thanksLead}</p>
           </div>
+        ) : showClosedNotice ? (
+          <p className={`mt-8 bg-[#FBF6EC]/90 border border-[#C5A059] rounded-2xl p-6 text-center leading-relaxed text-[#5C4018] shadow-sm ${script}`}>
+            {DEADLINE_CLOSED_MESSAGE[language]}
+          </p>
         ) : (
           <form className="letter mt-8 space-y-3" onSubmit={onReply}>
             <p className={`pb-2 text-center text-[15px] leading-loose text-[#6d5c4a] ${script}`}>{text.rsvpLead}</p>
