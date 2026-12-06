@@ -13,7 +13,7 @@ import { HERO_PORTRAIT } from "@/lib/photos";
 const unfoldEase = [0.22, 1, 0.36, 1] as const;
 
 const GOOGLE_SHEET_WEBHOOK_URL =
-  "https://script.google.com/macros/s/AKfycbwAsUIO67UM3MmLpF3Jy7Jo43tkrJ8hxIAWJnO048C97K3bp7goNtY_SxvH-o1k1Fnbng/exec";
+  "https://script.google.com/macros/s/AKfycbxO6V9HvE70qLEHNgVs8SlESMh-hBw042Y2hrgJFUCtFTJiZ7nv5eqRl7esjnTmazjcnQ/exec";
 
 function Unfold({ children }: { children: ReactNode }) {
   return (
