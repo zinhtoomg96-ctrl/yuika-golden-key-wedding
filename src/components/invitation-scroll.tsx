@@ -30,6 +30,12 @@ const THANK_YOU_MESSAGE = {
   en: "Thank you very much for submitting your RSVP.",
 } as const;
 
+const DUPLICATE_MESSAGE = {
+  my: "လူကြီးမင်း၏ အမည်/ဖုန်းနံပါတ်ဖြင့် စာရင်းသွင်းပြီး ဖြစ်ပါသည်။ အထူးကျေးဇူးတင်ရှိပါသည်။",
+  ja: "すでにご回答が登録されております。誠にありがとうございます。",
+  en: "Your RSVP has already been recorded. Thank you very much.",
+} as const;
+
 function Unfold({ children }: { children: ReactNode }) {
   return (
     <div style={{ perspective: "1000px" }}>
@@ -193,6 +199,7 @@ export function InvitationScroll({ language }: { language: Language }) {
   const parts = useCountdown(WEDDING_AT);
   const reduce = useReducedMotion();
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isDuplicate, setIsDuplicate] = useState(false);
   const [deadlineClosed, setDeadlineClosed] = useState(false);
   const [sending, setSending] = useState(false);
   const [company, setCompany] = useState("");
@@ -202,11 +209,14 @@ export function InvitationScroll({ language }: { language: Language }) {
   const labelClass = `field-label text-xs font-medium leading-relaxed text-[#7A6236] ${script}`;
   const inputClass = "field text-xs leading-relaxed sm:text-sm placeholder:text-xs placeholder:text-[#8C7B6B]/70";
   const choiceClass = `choice !px-3 !py-2 !text-[12px] leading-normal font-normal ${script}`;
-  const showClosedNotice = deadlineClosed && !isSubmitted;
+  const showClosedNotice = deadlineClosed && !isSubmitted && !isDuplicate;
+  const noticeCardClass = `mt-8 bg-[#FBF6EC]/90 border border-[#C5A059] rounded-2xl p-6 text-center leading-relaxed text-[#5C4018] shadow-sm ${script}`;
 
   useEffect(() => {
     try {
-      if (window.localStorage.getItem(RSVP_SENT_KEY) === "1") setIsSubmitted(true);
+      const stored = window.localStorage.getItem(RSVP_SENT_KEY);
+      if (stored === "duplicate") setIsDuplicate(true);
+      else if (stored === "success" || stored === "1") setIsSubmitted(true);
     } catch {
       // Private browsing can block storage. The in-session reply still stands.
     }
@@ -232,9 +242,8 @@ export function InvitationScroll({ language }: { language: Language }) {
     setSending(true);
 
     try {
-      await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+      const response = await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
         method: "POST",
-        mode: "no-cors",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({
           name,
@@ -249,16 +258,26 @@ export function InvitationScroll({ language }: { language: Language }) {
           dietary,
         }),
       });
-    } catch {
-      // A no-cors webhook does not expose a readable response.
-    } finally {
-      try {
-        window.localStorage.setItem(RSVP_SENT_KEY, "1");
-      } catch {
-        // Private browsing can block storage. The in-session reply still stands.
+      const result = (await response.json()) as { status?: string };
+      if (result.status === "duplicate") {
+        try {
+          window.localStorage.setItem(RSVP_SENT_KEY, "duplicate");
+        } catch {
+          // Private browsing can block storage. The in-session reply still stands.
+        }
+        setIsDuplicate(true);
+      } else if (result.status === "success") {
+        try {
+          window.localStorage.setItem(RSVP_SENT_KEY, "success");
+        } catch {
+          // Private browsing can block storage. The in-session reply still stands.
+        }
+        setIsSubmitted(true);
       }
+    } catch {
+      // Leave the form open when the sheet cannot be read.
+    } finally {
       setSending(false);
-      setIsSubmitted(true);
     }
   }
 
@@ -438,7 +457,7 @@ export function InvitationScroll({ language }: { language: Language }) {
 
       <section id="rsvp" className="px-6 pb-20">
         <Unfold>
-        {isSubmitted || deadlineClosed ? null : (
+        {isSubmitted || isDuplicate || deadlineClosed ? null : (
           <p className="mb-4 flex justify-center">
             <span
               className={`inline-flex max-w-full items-center justify-center gap-2 rounded-full border border-[#C5A059] bg-[#F5EAD2]/80 px-4 py-1.5 text-center text-xs font-medium leading-relaxed text-[#6E4D14] shadow-[0_2px_10px_rgba(197,160,89,0.18)] sm:text-[13px] ${script}`}
@@ -455,13 +474,11 @@ export function InvitationScroll({ language }: { language: Language }) {
         )}
         <h2 className={`text-center text-xl leading-relaxed text-[#2f281f] sm:text-2xl ${script}`}>{text.rsvpTitle}</h2>
         {isSubmitted ? (
-          <p className={`mt-8 bg-[#FBF6EC]/90 border border-[#C5A059] rounded-2xl p-6 text-center leading-relaxed text-[#5C4018] shadow-sm ${script}`}>
-            {THANK_YOU_MESSAGE[language]}
-          </p>
+          <p className={noticeCardClass}>{THANK_YOU_MESSAGE[language]}</p>
+        ) : isDuplicate ? (
+          <p className={noticeCardClass}>{DUPLICATE_MESSAGE[language]}</p>
         ) : showClosedNotice ? (
-          <p className={`mt-8 bg-[#FBF6EC]/90 border border-[#C5A059] rounded-2xl p-6 text-center leading-relaxed text-[#5C4018] shadow-sm ${script}`}>
-            {DEADLINE_CLOSED_MESSAGE[language]}
-          </p>
+          <p className={noticeCardClass}>{DEADLINE_CLOSED_MESSAGE[language]}</p>
         ) : (
           <form className="letter mt-8 space-y-3" onSubmit={onReply}>
             <p className={`pb-2 text-center text-[15px] leading-loose text-[#6d5c4a] ${script}`}>{text.rsvpLead}</p>
