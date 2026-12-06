@@ -193,6 +193,21 @@ export function KeyholeGate({
             className={`pointer-events-none absolute inset-0 h-full w-full object-cover ${shown ? "opacity-100" : "opacity-0"}`}
           />
         </motion.div>
+        <motion.div
+          className="pointer-events-none absolute inset-x-0 top-[9.5%] z-30 flex flex-col items-center px-4 text-center font-invite sm:top-[11.5%]"
+          initial={false}
+          animate={{ opacity: locked ? 1 : 0 }}
+          transition={{ duration: locked ? 0 : 0.4, ease: "easeOut" }}
+          aria-hidden={locked ? undefined : true}
+        >
+          <p className="text-[10px] font-normal tracking-[0.32em] text-[#8E6B23] uppercase sm:text-[11px]">
+            YOU ARE INVITED
+          </p>
+          <p className="mt-1 text-xs italic tracking-[0.08em] text-[#9A772F]/90 sm:text-[13px]">The wedding of</p>
+          <p className="mt-0.5 text-3xl font-medium italic tracking-[0.04em] text-[#7D5A18] drop-shadow-[0_1px_1px_rgba(255,255,255,0.85)] sm:text-[38px]">
+            Ko <span className="text-[0.68em] font-normal text-[#9A772F]">&</span> Chit
+          </p>
+        </motion.div>
         {locked && (
           <button
             type="button"

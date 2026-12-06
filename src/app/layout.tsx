@@ -8,6 +8,13 @@ const garamond = Cormorant_Garamond({
   variable: "--font-garamond-family",
 });
 
+const cormorantInvite = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant-invite",
+});
+
 const cinzel = Cinzel({
   subsets: ["latin"],
   variable: "--font-cinzel-family",
@@ -42,7 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="my"
-      className={`${garamond.variable} ${cinzel.variable} ${notoMyanmar.variable} ${padauk.variable} ${mincho.variable} h-full antialiased`}
+      className={`${garamond.variable} ${cormorantInvite.variable} ${cinzel.variable} ${notoMyanmar.variable} ${padauk.variable} ${mincho.variable} h-full antialiased`}
     >
       <body className="min-h-full">{children}</body>
     </html>

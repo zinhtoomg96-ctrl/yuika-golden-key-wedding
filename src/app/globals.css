@@ -10,6 +10,7 @@
   --color-foreground: var(--foreground);
   --font-display: var(--font-garamond-family), "Times New Roman", serif;
   --font-serif: var(--font-garamond-family), "Times New Roman", serif;
+  --font-invite: var(--font-cormorant-invite), "Times New Roman", serif;
   --font-cinzel: var(--font-cinzel-family), "Times New Roman", serif;
   --font-padauk: var(--font-noto-myanmar-family), var(--font-padauk-family), "Noto Sans Myanmar", "Padauk", sans-serif;
   --font-mincho: var(--font-mincho-family), "Hiragino Mincho ProN", serif;
